@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario de Repaso</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --text: #eff6ff;
+      --muted: #cbd5e1;
+      --ok: #22c55e;
+      --bad: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero, .panel {
+      background: rgba(17, 24, 39, 0.95);
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    p { color: var(--muted); line-height: 1.5; }
+
+    .badge, .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #dbeafe;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #bfdbfe;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background:#1f2937;
+      overflow:hidden;
+      margin: 8px 0 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+
+    .progress > span {
+      display:block;
+      height:100%;
+      width:0;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    button.option {
+      width: 100%;
+      text-align: left;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background: #1f2937;
+      color: var(--text);
+      padding: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button.option:hover { background:#27374d; }
+    button.option.selected { border-color: #38bdf8; background:#172554; }
+    button.option.correct { border-color: var(--ok); background: rgba(34,197,94,0.14); }
+    button.option.wrong { border-color: var(--bad); background: rgba(248,113,113,0.14); }
+
+    .img-box {
+      margin: 12px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.18);
+      background:#0b1220;
+    }
+
+    .img-box img {
+      width: 100%;
+      display: block;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.18);
+      display: none;
+      font-size: 0.97rem;
+    }
+
+    .feedback.show { display:block; }
+    .feedback.ok {
+      background: rgba(34,197,94,0.12);
+      color: #dcfce7;
+      border-color: rgba(34,197,94,0.35);
+    }
+
+    .feedback.bad {
+      background: rgba(248,113,113,0.12);
+      color: #ffe4e6;
+      border-color: rgba(248,113,113,0.35);
+    }
+
+    .actions {
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    button.primary {
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color:#082f49;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor:pointer;
+    }
+
+    button.secondary {
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 12px;
+      background:#111827;
+      color:var(--text);
+      padding: 10px 14px;
+      cursor:pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display:none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background:#0b1220;
+    }
+
+    .result.show { display:block; }
+    .result.pass { border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
+    .result.fail { border-color: rgba(248,113,113,0.35); background: rgba(248,113,113,0.08); }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Examen interactivo Fortinet</h1>
+      <a class="back-link" href="index.html">← Volver al menú</a>
+      <br />
+      <span class="badge">Mínimo para aprobar: 800 / 1000</span>
+    </section>
+
+    <section class="panel">
+      <div class="topbar">
+        <div class="pill" id="progressLabel">Pregunta 1</div>
+        <div class="pill" id="scoreLabel">Puntuación: 0 / 1000</div>
+      </div>
+
+      <div class="progress">
+        <span id="progressBar"></span>
+      </div>
+
+      <div id="questionContainer"></div>
+      <div class="result" id="resultBox"></div>
+    </section>
+  </main>
+
+  <script>
+const questions = [
+{
+  pregunta: "QUESTION 1: Refer to the exhibit. Which route will be selected when trying to reach 10.20.30.254?",
+  imagen: "img/FCP_Q1.png",
+  opciones: {
+    A: "10.20.30.0/24 [10/0] via 172.20.167.254, port3, [1/0]",
+    B: "10.30.20.0/24 [10/0] via 172.20.121.2, port1, [1/0]",
+    C: "10.20.30.0/26 [10/0] via 172.20.168.254, port2, [1/0]",
+    D: "0.0.0.0/0 [10/0] via 172.20.121.2, port1, [1/0]"
+  },
+  respuesta: "A"
+},
+
+{
+  pregunta: "QUESTION 2: Which two IP pool types are useful for carrier-grade NAT deployments? (Choose two.)",
+  opciones: {
+    A: "Port block allocation",
+    B: "Fixed port range",
+    C: "One-to-one",
+    D: "Overload"
+  },
+  respuesta: "AB"
+},
+
+{
+  pregunta: "QUESTION 3: What is eXtended Authentication (XAuth)?",
+  opciones: {
+    A: "It is an IPsec extension that forces remote VPN users to authenticate using their local ID.",
+    B: "It is an IPsec extension that forces remote VPN users to authenticate using their credentials (username and password).",
+    C: "It is an IPsec extension that authenticates remote VPN peers using a pre-shared key.",
+    D: "It is an IPsec extension that authenticates remote VPN peers using digital certificates."
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 4: What must you configure to enable proxy-based TCP session failover?",
+  opciones: {
+    A: "You must configure ha-configuration-sync under configure system ha.",
+    B: "You do not need to configure anything because all TCP sessions are automatically failed over.",
+    C: "You must configure session-pickup-enable under configure system ha.",
+    D: "You must configure session-pickup-connectionless enable under configure system ha."
+  },
+  respuesta: "C"
+},
+
+{
+  pregunta: "QUESTION 5: An administrator needs to inspect all web traffic (including Internet web traffic) coming from users connecting to the SSL-VPN. How can this be achieved?",
+  opciones: {
+    A: "Assigning public IP addresses to SSL-VPN users",
+    B: "Configuring web bookmarks",
+    C: "Disabling split tunneling",
+    D: "Using web-only mode"
+  },
+  respuesta: "C"
+},
+
+{
+  pregunta: "QUESTION 6: Refer to the exhibits. The exhibits show the firewall policies and the objects used in the firewall policies. The administrator is using the Policy Lookup feature and has entered the search criteria shown in the exhibit. Which policy will be highlighted, based on the input criteria?",
+  imagen: [
+        "img/FCP_Q6.png",
+        "img/FCP_Q6.1.png"
+    ],
+  opciones: {
+    A: "Policy with ID 4.",
+    B: "Policy with ID 5.",
+    C: "Policies with ID 2 and 3.",
+    D: "Policy with ID 1."
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 7: Refer to the exhibits. Exhibit A shows system performance output. Exhibit B shows a FortiGate configured with the default configuration of high memory usage thresholds. Based on the system performance output, which two results are correct? (Choose two.)",
+  imagen: "img/FCP_Q7.png",
+  opciones: {
+    A: "FortiGate will start sending all files to FortiSandbox for inspection.",
+    B: "FortiGate has entered conserve mode.",
+    C: "Administrators cannot change the configuration.",
+    D: "Administrators can access FortiGate only through the console port."
+  },
+  respuesta: "BC"
+},
+
+{
+  pregunta: "QUESTION 8: Which three criteria can FortiGate use to look for a matching firewall policy to process traffic? (Choose three.)",
+  opciones: {
+    A: "Services defined in the firewall policy",
+    B: "Highest to lowest priority defined in the firewall policy",
+    C: "Destination defined as Internet Services in the firewall policy",
+    D: "Lowest to highest policy ID number",
+    E: "Source defined as Internet Services in the firewall policy"
+  },
+  respuesta: "ACE"
+},
+
+{
+  pregunta: "QUESTION 9: Which two statements correctly describe the differences between IPsec main mode and IPsec aggressive mode? (Choose two.)",
+  opciones: {
+    A: "The first packet of aggressive mode contains the peer ID, while the first packet of main mode does not.",
+    B: "Main mode cannot be used for dialup VPNs, while aggressive mode can.",
+    C: "Aggressive mode supports XAuth, while main mode does not.",
+    D: "Six packets are usually exchanged during main mode, while only three packets are exchanged during aggressive mode."
+  },
+  respuesta: "AD"
+},
+
+{
+  pregunta: "QUESTION 10: View the exhibit. A user at 192.168.32.15 is trying to access the web server at 172.16.32.254. Which two statements best describe how the FortiGate will perform reverse path forwarding (RPF) checks on this traffic? (Choose two.)",
+  imagen: "img/FCP_Q10.png",
+  opciones: {
+    A: "Strict RPF check will deny the traffic.",
+    B: "Loose RPF check will allow the traffic.",
+    C: "Strict RPF check will allow the traffic.",
+    D: "Loose RPF check will deny the traffic."
+  },
+  respuesta: "BC"
+},
+{
+  pregunta: "QUESTION 11: Which three pieces of information does FortiGate use to identify the hostname of the SSL server when SSL certificate inspection is enabled? (Choose three.)",
+  opciones: {
+    A: "The subject field in the server certificate",
+    B: "The serial number in the server certificate",
+    C: "The server name indication (SNI) extension in the client hello message",
+    D: "The subject alternative name (SAN) field in the server certificate",
+    E: "The host field in the HTTP header"
+  },
+  respuesta: "ACD"
+},
+
+{
+  pregunta: "QUESTION 12: Consider the topology: Application on a Windows machine <--{SSL VPN} -->FGT--> Telnet to Linux server. An administrator is investigating a problem where an application establishes a Telnet session to a Linux server over the SSL VPN through FortiGate and the idle session times out after about 90 minutes. The administrator would like to increase or disable this timeout. The administrator has already verified that the issue is not caused by the application or Linux server. This issue does not happen when the application establishes a Telnet connection to the Linux server directly on the LAN. What two changes can the administrator make to resolve the issue without affecting services running through FortiGate? (Choose two.)",
+  opciones: {
+    A: "Set the maximum session TTL value for the TELNET service object.",
+    B: "Set the session TTL on the SSLVPN policy to maximum, so the idle session timeout will not happen after 90 minutes.",
+    C: "Create a new service object for TELNET and set the maximum session TTL.",
+    D: "Create a new firewall policy and place it above the existing SSLVPN policy for the SSL VPN traffic, and set the new TELNET service object in the policy."
+  },
+  respuesta: "CD"
+},
+
+{
+  pregunta: "QUESTION 13: Refer to the exhibit. The Root and To_Internet VDOMs are configured in NAT mode. The DMZ and Local VDOMs are configured in transparent mode. The Root VDOM is the management VDOM. The To_Internet VDOM allows LAN users to access the internet. The To_Internet VDOM is the only VDOM with internet access and is directly connected to ISP modem. With this configuration, which statement is true?",
+  imagen: "img/FCP_Q13.png",
+  opciones: {
+    A: "Inter-VDOM links are required to allow traffic between the Local and Root VDOMs.",
+    B: "A default static route is not required on the To_Internet VDOM to allow LAN users to access the internet.",
+    C: "Inter-VDOM links are required to allow traffic between the Local and DMZ VDOMs.",
+    D: "Inter-VDOM links are not required between the Root and To_Internet VDOMs because the Root VDOM is used only as a management VDOM."
+  },
+  respuesta: "A"
+},
+
+{
+  pregunta: "QUESTION 14: Examine the IPS sensor and DoS policy configuration shown in the exhibit, then answer the question below. When detecting attacks, which anomaly, signature, or filter will FortiGate evaluate first?",
+  imagen: "img/FCP_Q14.png",
+  opciones: {
+    A: "SMTP.Login.Brute.Force",
+    B: "IMAP.Login.brute.Force",
+    C: "ip_src_session",
+    D: "Location: server Protocol: SMTP"
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 15: Refer to the exhibit. In the network shown in the exhibit, the web client cannot connect to the HTTP web server. The administrator runs the FortiGate built-in sniffer and gets the output as shown in the exhibit. What should the administrator do next to troubleshoot the problem?",
+  imagen: "img/FCP_Q15.png",
+  opciones: {
+    A: "Run a sniffer on the web server.",
+    B: "Capture the traffic using an external sniffer connected to port1.",
+    C: "Execute another sniffer in the FortiGate, this time with the filter “host 10.0.1.10”",
+    D: "Execute a debug flow."
+  },
+  respuesta: "D"
+},
+
+{
+  pregunta: "QUESTION 16: Refer to the exhibit. A user located behind the FortiGate device is trying to go to http://www.addictinggames.com (Addicting.Games). The exhibit shows the application details and application control profile. Based on this configuration, which statement is true?",
+  imagen: "img/FCP_Q16.png",
+  opciones: {
+    A: "Addicting.Games will be blocked, based on the Filter Overrides configuration.",
+    B: "Addicting.Games will be allowed only if the Filter Overrides action is set to Learn.",
+    C: "Addicting.Games will be allowed, based on the Categories configuration.",
+    D: "Addicting.Games will be allowed, based on the Application Overrides configuration."
+  },
+  respuesta: "D"
+},
+
+{
+  pregunta: "QUESTION 17: Which of the following methods can be used to configure FortiGate to perform source NAT (SNAT) for outgoing traffic?",
+  opciones: {
+    A: "Configure a static route pointing to the external interface.",
+    B: "Enable the \"Use Outgoing Interface Address\" option in a firewall policy.",
+    C: "Create a virtual server with an external IP address.",
+    D: "Deploy an IPsec VPN tunnel with NAT enabled."
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 18: Refer to the exhibit. Which two statements are true about the routing entries in this database table? (Choose two.)",
+  imagen: "img/FCP_Q18.png",
+  opciones: {
+    A: "All of the entries in the routing database table are installed in the FortiGate routing table.",
+    B: "The port2 interface is marked as inactive.",
+    C: "Both default routes have different administrative distances.",
+    D: "The default route on porc2 is marked as the standby route."
+  },
+  respuesta: "CD"
+},
+
+{
+  pregunta: "QUESTION 19: Refer to the exhibit. Which algorithm does SD-WAN use to distribute traffic that does not match any of the SD-WAN rules?",
+  imagen: "img/FCP_Q19.png",
+  opciones: {
+    A: "All traffic from a source IP to a destination IP is sent to the same interface.",
+    B: "Traffic is sent to the link with the lowest latency.",
+    C: "Traffic is distributed based on the number of sessions through each interface.",
+    D: "All traffic from a source IP is sent to the same interface"
+  },
+  respuesta: "A"
+},
+
+{
+  pregunta: "QUESTION 20: Refer to the exhibit, which shows an SD-WAN zone configuration on the FortiGate GUI. Based on the exhibit, which statement is true?",
+  imagen: "img/FCP_Q20.png",
+  opciones: {
+    A: "The underlay zone contains port1 and",
+    B: "The d-wan zone contains no member.",
+    C: "The d-wan zone cannot be deleted.",
+    D: "The virtual-wan-link zone contains no member."
+  },
+  respuesta: "C"
+},
+{
+  pregunta: "QUESTION 21: Which three strategies are valid SD-WAN rule strategies for member selection? (Choose three.)",
+  opciones: {
+    A: "Manual with load balancing",
+    B: "Lowest Cost (SLA) with load balancing",
+    C: "Best Quality with load balancing",
+    D: "Lowest Quality (SLA) with load balancing",
+    E: "Lowest Cost (SLA) without load balancing"
+  },
+  respuesta: "ABC"
+},
+
+{
+  pregunta: "QUESTION 22: Refer to the exhibit to view the firewall policy. Why would the firewall policy not block a well-known virus, for example eicar?",
+  imagen: "img/FCP_Q22.png",
+  opciones: {
+    A: "The action on the firewall policy is not set to deny.",
+    B: "The firewall policy is not configured in proxy-based inspection mode.",
+    C: "Web filter is not enabled on the firewall policy to complement the antivirus profile.",
+    D: "The firewall policy does not apply deep content inspection."
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 23: Refer to the exhibit. FortiGate has two separate firewall policies for Sales and Engineering to access the same web server with the same security profiles. Which action must the administrator perform to consolidate the two policies into one?",
+  imagen: "img/FCP_Q23.png",
+  opciones: {
+    A: "Enable Multiple Interface Policies to select port1 and port2 in the same firewall policy",
+    B: "Create an Interface Group that includes port1 and port2 to create a single firewall policy",
+    C: "Select port1 and port2 subnets in a single firewall policy.",
+    D: "Replace port1 and port2 with the any interface in a single firewall policy."
+  },
+  respuesta: "B"
+},
+
+{
+  pregunta: "QUESTION 24: A network administrator has configured an SSL/SSH inspection profile defined for full SSL inspection and set with a private CA certificate. The firewall policy that allows the traffic uses this profile for SSL inspection and performs web filtering. When visiting any HTTPS websites, the browser reports certificate warning errors. What is the reason for the certificate warning errors?",
+  opciones: {
+    A: "The SSL cipher compliance option is not enabled on the SSL inspection profile. This setting is required when the SSL inspection profile is defined with a private CA certificate.",
+    B: "The certificate used by FortiGate for SSL inspection does not contain the required certificate extensions.",
+    C: "The browser does not recognize the certificate in use as signed by a trusted CA.",
+    D: "With full SSL inspection it is not possible to avoid certificate warning errors at the browser level."
+  },
+  respuesta: "C"
+},
+
+{
+  pregunta: "QUESTION 25: Refer to the exhibits. FGT-1 and FGT-2 are updated with HA configuration commands shown in the exhibit. What would be the expected outcome in the HA cluster?",
+  imagen: [
+        "img/FCP_Q25.png",
+        "img/FCP_Q25.1.png"
+    ],
+  opciones: {
+    A: "FGT-1 will remain the primary because FGT-2 has lower priority.",
+    B: "FGT-2 will take over as the primary because it has the override enable setting and higher priority than FGT-1.",
+    C: "FGT-1 will synchronize the override disable setting with FGT-2.",
+    D: "The HA cluster will become out of sync because the override setting must match on all HA members."
+  },
+  respuesta: "B"
+}
+];
+
+    const questionContainer = document.getElementById("questionContainer");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const resultBox = document.getElementById("resultBox");
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = new Array(questions.length).fill(false);
+    let selectedAnswers = new Array(questions.length).fill(null);
+    const pointsPerQuestion = 1000 / questions.length;
+
+    function normalizar(resp) {
+      return resp.toUpperCase().replace(/[^A-Z]/g, "").split("").sort().join("");
+    }
+
+    function renderQuestion(index) {
+      const q = questions[index];
+      const answeredBefore = answered[index];
+      const chosen = selectedAnswers[index] || [];
+      const correctAnswer = normalizar(q.respuesta);
+      const cantidadCorrectas = correctAnswer.length;
+      const imagenes = Array.isArray(q.imagenes)
+        ? q.imagenes
+        : Array.isArray(q.imagen)
+          ? q.imagen
+          : (q.imagenes ? [q.imagenes] : (q.imagen ? [q.imagen] : []));
+      const imagenesHTML = imagenes
+        .flatMap(src => Array.isArray(src) ? src : [src])
+        .map(src => `<div class="img-box"><img src="${src}" alt="Imagen de la pregunta"></div>`)
+        .join("");
+
+      const opcionesHTML = Object.entries(q.opciones).map(([letra, texto]) => {
+        let clase = "";
+
+        if (answeredBefore) {
+          if (correctAnswer.includes(letra)) clase += " correct";
+          if (chosen.includes(letra) && !correctAnswer.includes(letra)) clase += " wrong";
+        }
+
+        if (chosen.includes(letra)) clase += " selected";
+
+        return `
+          <button class="option${clase}" data-letra="${letra}" type="button">
+            ${letra}. ${texto}
+          </button>
+        `;
+      }).join("");
+
+      questionContainer.innerHTML = `
+        <article class="question-card active">
+          <div class="small">Pregunta ${index + 1} de ${questions.length}</div>
+          <h2 class="question-title">${q.pregunta}</h2>
+
+          ${imagenesHTML}
+
+          <div class="options">
+            ${opcionesHTML}
+          </div>
+
+          <div class="feedback ${answeredBefore ? "show" : ""} ${
+            answeredBefore && normalizar(chosen.join("")) === correctAnswer ? "ok" : answeredBefore ? "bad" : ""
+          }">
+            ${
+              answeredBefore
+                ? normalizar(chosen.join("")) === correctAnswer
+                  ? "Respuesta correcta."
+                  : `Respuesta incorrecta. La correcta es: ${q.respuesta}`
+                : ""
+            }
+          </div>
+
+          <div class="actions">
+            <button class="secondary" id="backBtn" type="button" ${index === 0 ? "disabled" : ""}>Anterior</button>
+            <button class="primary" id="nextBtn" type="button">${index === questions.length - 1 ? "Finalizar" : "Siguiente"}</button>
+          </div>
+        </article>
+      `;
+
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (answered[index]) return;
+
+          const letra = btn.dataset.letra;
+
+          if (!selectedAnswers[index]) {
+            selectedAnswers[index] = [];
+          }
+
+          if (selectedAnswers[index].includes(letra)) {
+            selectedAnswers[index] = selectedAnswers[index].filter(x => x !== letra);
+          } else {
+            selectedAnswers[index].push(letra);
+          }
+
+          if (selectedAnswers[index].length === cantidadCorrectas) {
+            answered[index] = true;
+
+            if (normalizar(selectedAnswers[index].join("")) === correctAnswer) {
+              score += pointsPerQuestion;
+            }
+          }
+
+          updateUI();
+          renderQuestion(index);
+        });
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        if (index > 0) {
+          currentIndex = index - 1;
+          renderQuestion(currentIndex);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (!answered[index]) {
+          alert("Primero elige la respuesta para continuar.");
+          return;
+        }
+
+        if (index < questions.length - 1) {
+          currentIndex = index + 1;
+          renderQuestion(currentIndex);
+        } else {
+          finish();
+        }
+      });
+
+      updateUI();
+    }
+
+    function updateUI() {
+      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      progressLabel.textContent = `Pregunta ${currentIndex + 1} de ${questions.length}`;
+      scoreLabel.textContent = `Puntuación: ${Math.round(score)} / 1000`;
+    }
+
+    function finish() {
+      const finalScore = Math.round(score);
+      const passed = finalScore >= 800;
+
+      resultBox.className = `result show ${passed ? "pass" : "fail"}`;
+      resultBox.innerHTML = `
+        <h3 style="margin-top:0;">Resultado final</h3>
+        <p>Tu puntuación es <strong>${finalScore}</strong> sobre 1000.</p>
+        <p>Mínimo para aprobar: <strong>800</strong>.</p>
+        <p><strong>${passed ? "¡Aprobado!" : "No aprobaste todavía."}</strong></p>
+        <button class="primary" onclick="location.reload()">Reiniciar examen</button>
+      `;
+
+      questionContainer.innerHTML = "";
+    }
+
+    renderQuestion(0);
+  </script>
+</body>
+</html>

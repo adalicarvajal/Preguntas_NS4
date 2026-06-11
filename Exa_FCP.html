@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario de Repaso</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --text: #eff6ff;
+      --muted: #cbd5e1;
+      --ok: #22c55e;
+      --bad: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero, .panel {
+      background: rgba(17, 24, 39, 0.95);
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    p { color: var(--muted); line-height: 1.5; }
+
+    .badge, .pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #dbeafe;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #bfdbfe;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .back-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background:#1f2937;
+      overflow:hidden;
+      margin: 8px 0 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+
+    .progress > span {
+      display:block;
+      height:100%;
+      width:0;
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      margin-top: 8px;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    button.option {
+      width: 100%;
+      text-align: left;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background: #1f2937;
+      color: var(--text);
+      padding: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    button.option:hover { background:#27374d; }
+    button.option.selected { border-color: #38bdf8; background:#172554; }
+    button.option.correct { border-color: var(--ok); background: rgba(34,197,94,0.14); }
+    button.option.wrong { border-color: var(--bad); background: rgba(248,113,113,0.14); }
+
+    .img-box {
+      margin: 12px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.18);
+      background:#0b1220;
+    }
+
+    .img-box img {
+      width: 100%;
+      display: block;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148,163,184,0.18);
+      display: none;
+      font-size: 0.97rem;
+    }
+
+    .feedback.show { display:block; }
+    .feedback.ok {
+      background: rgba(34,197,94,0.12);
+      color: #dcfce7;
+      border-color: rgba(34,197,94,0.35);
+    }
+
+    .feedback.bad {
+      background: rgba(248,113,113,0.12);
+      color: #ffe4e6;
+      border-color: rgba(248,113,113,0.35);
+    }
+
+    .actions {
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items:center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    button.primary {
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color:#082f49;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor:pointer;
+    }
+
+    button.secondary {
+      border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 12px;
+      background:#111827;
+      color:var(--text);
+      padding: 10px 14px;
+      cursor:pointer;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display:none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.18);
+      background:#0b1220;
+    }
+
+    .result.show { display:block; }
+    .result.pass { border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.08); }
+    .result.fail { border-color: rgba(248,113,113,0.35); background: rgba(248,113,113,0.08); }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Examen interactivo Fortinet</h1>
+      <a class="back-link" href="index.html">← Volver al menú</a>
+      <br />
+      <span class="badge">Mínimo para aprobar: 800 / 1000</span>
+    </section>
+
+    <section class="panel">
+      <div class="topbar">
+        <div class="pill" id="progressLabel">Pregunta 1</div>
+        <div class="pill" id="scoreLabel">Puntuación: 0 / 1000</div>
+      </div>
+
+      <div class="progress">
+        <span id="progressBar"></span>
+      </div>
+
+      <div id="questionContainer"></div>
+      <div class="result" id="resultBox"></div>
+    </section>
+  </main>
+
+  <script>
+const questions = [
+
+];
+
+    const questionContainer = document.getElementById("questionContainer");
+    const progressBar = document.getElementById("progressBar");
+    const progressLabel = document.getElementById("progressLabel");
+    const scoreLabel = document.getElementById("scoreLabel");
+    const resultBox = document.getElementById("resultBox");
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = new Array(questions.length).fill(false);
+    let selectedAnswers = new Array(questions.length).fill(null);
+    const pointsPerQuestion = 1000 / questions.length;
+
+    function normalizar(resp) {
+      return resp.toUpperCase().replace(/[^A-Z]/g, "").split("").sort().join("");
+    }
+
+    function renderQuestion(index) {
+      const q = questions[index];
+      const answeredBefore = answered[index];
+      const chosen = selectedAnswers[index] || [];
+      const correctAnswer = normalizar(q.respuesta);
+      const cantidadCorrectas = correctAnswer.length;
+      const imagenes = Array.isArray(q.imagenes)
+        ? q.imagenes
+        : Array.isArray(q.imagen)
+          ? q.imagen
+          : (q.imagenes ? [q.imagenes] : (q.imagen ? [q.imagen] : []));
+      const imagenesHTML = imagenes
+        .flatMap(src => Array.isArray(src) ? src : [src])
+        .map(src => `<div class="img-box"><img src="${src}" alt="Imagen de la pregunta"></div>`)
+        .join("");
+
+      const opcionesHTML = Object.entries(q.opciones).map(([letra, texto]) => {
+        let clase = "";
+
+        if (answeredBefore) {
+          if (correctAnswer.includes(letra)) clase += " correct";
+          if (chosen.includes(letra) && !correctAnswer.includes(letra)) clase += " wrong";
+        }
+
+        if (chosen.includes(letra)) clase += " selected";
+
+        return `
+          <button class="option${clase}" data-letra="${letra}" type="button">
+            ${letra}. ${texto}
+          </button>
+        `;
+      }).join("");
+
+      questionContainer.innerHTML = `
+        <article class="question-card active">
+          <div class="small">Pregunta ${index + 1} de ${questions.length}</div>
+          <h2 class="question-title">${q.pregunta}</h2>
+
+          ${imagenesHTML}
+
+          <div class="options">
+            ${opcionesHTML}
+          </div>
+
+          <div class="feedback ${answeredBefore ? "show" : ""} ${
+            answeredBefore && normalizar(chosen.join("")) === correctAnswer ? "ok" : answeredBefore ? "bad" : ""
+          }">
+            ${
+              answeredBefore
+                ? normalizar(chosen.join("")) === correctAnswer
+                  ? "Respuesta correcta."
+                  : `Respuesta incorrecta. La correcta es: ${q.respuesta}`
+                : ""
+            }
+          </div>
+
+          <div class="actions">
+            <button class="secondary" id="backBtn" type="button" ${index === 0 ? "disabled" : ""}>Anterior</button>
+            <button class="primary" id="nextBtn" type="button">${index === questions.length - 1 ? "Finalizar" : "Siguiente"}</button>
+          </div>
+        </article>
+      `;
+
+      document.querySelectorAll(".option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (answered[index]) return;
+
+          const letra = btn.dataset.letra;
+
+          if (!selectedAnswers[index]) {
+            selectedAnswers[index] = [];
+          }
+
+          if (selectedAnswers[index].includes(letra)) {
+            selectedAnswers[index] = selectedAnswers[index].filter(x => x !== letra);
+          } else {
+            selectedAnswers[index].push(letra);
+          }
+
+          if (selectedAnswers[index].length === cantidadCorrectas) {
+            answered[index] = true;
+
+            if (normalizar(selectedAnswers[index].join("")) === correctAnswer) {
+              score += pointsPerQuestion;
+            }
+          }
+
+          updateUI();
+          renderQuestion(index);
+        });
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        if (index > 0) {
+          currentIndex = index - 1;
+          renderQuestion(currentIndex);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (!answered[index]) {
+          alert("Primero elige la respuesta para continuar.");
+          return;
+        }
+
+        if (index < questions.length - 1) {
+          currentIndex = index + 1;
+          renderQuestion(currentIndex);
+        } else {
+          finish();
+        }
+      });
+
+      updateUI();
+    }
+
+    function updateUI() {
+      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      progressLabel.textContent = `Pregunta ${currentIndex + 1} de ${questions.length}`;
+      scoreLabel.textContent = `Puntuación: ${Math.round(score)} / 1000`;
+    }
+
+    function finish() {
+      const finalScore = Math.round(score);
+      const passed = finalScore >= 800;
+
+      resultBox.className = `result show ${passed ? "pass" : "fail"}`;
+      resultBox.innerHTML = `
+        <h3 style="margin-top:0;">Resultado final</h3>
+        <p>Tu puntuación es <strong>${finalScore}</strong> sobre 1000.</p>
+        <p>Mínimo para aprobar: <strong>800</strong>.</p>
+        <p><strong>${passed ? "¡Aprobado!" : "No aprobaste todavía."}</strong></p>
+        <button class="primary" onclick="location.reload()">Reiniciar examen</button>
+      `;
+
+      questionContainer.innerHTML = "";
+    }
+
+    renderQuestion(0);
+  </script>
+</body>
+</html>
