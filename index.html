@@ -5,36 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menú principal - Preguntas NS4</title>
   <style>
-    :root { color-scheme: light; --bg:#0f172a; --card:#111827; --accent:#38bdf8; --text:#eff6ff; --muted:#cbd5e1; }
+    :root { color-scheme: light; --bg:#1f2937; --card:#24111f; --accent:#f472b6; --text:#fff7fb; --muted:#f5d7e7; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(135deg,#111827,#1f2937); color:var(--text); min-height:100vh; }
-    .wrap { max-width:980px; margin:0 auto; padding:24px; }
-    .hero, .panel { background: rgba(17,24,39,0.95); border:1px solid rgba(148,163,184,0.18); border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(15,23,42,0.35); margin-bottom:18px; }
-    h1 { margin:0 0 8px; font-size:1.9rem; }
+    body {
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      background:
+        linear-gradient(135deg, rgba(40,18,32,0.78), rgba(30,12,26,0.72)),
+        url("img/fondo.jpg") center/cover no-repeat fixed;
+    }
+    .wrap {
+      max-width:980px;
+      margin:0 auto;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+    .shell {
+      width:100%;
+      display:grid;
+      gap:18px;
+      text-align:center;
+    }
+    .hero, .panel {
+      background: rgba(36,17,31,0.88);
+      border:1px solid rgba(148,163,184,0.18);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:0 18px 40px rgba(15,23,42,0.45);
+      backdrop-filter: blur(8px);
+    }
+    h1 { margin:0 0 10px; font-size:2rem; line-height:1.1; }
     p { color:var(--muted); line-height:1.5; }
-    .badge { display:inline-block; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); color:#dbeafe; padding:8px 12px; border-radius:999px; font-size:0.95rem; margin-top:6px; }
-    .menu-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:16px; }
-    .card { background:#111827; border:1px solid rgba(148,163,184,0.18); border-radius:16px; padding:16px; text-decoration:none; color:var(--text); display:block; transition:transform .15s ease, background .15s ease; }
-    .card:hover { transform:translateY(-2px); background:#172554; }
-    .card strong { display:block; font-size:1.05rem; margin-bottom:6px; }
+    .badge {
+      display:inline-block;
+      background:rgba(244,114,182,0.16);
+      border:1px solid rgba(244,114,182,0.35);
+      color:#ffe4f1;
+      padding:10px 14px;
+      border-radius:999px;
+      font-size:0.95rem;
+      margin-top:8px;
+    }
+    .menu-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+      margin-top:18px;
+    }
+    .card {
+      background:linear-gradient(180deg, rgba(39,18,33,0.98), rgba(28,12,24,0.96));
+      border:1px solid rgba(148,163,184,0.18);
+      border-radius:18px;
+      padding:18px;
+      text-decoration:none;
+      color:var(--text);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      min-height:120px;
+      justify-content:center;
+      transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+      box-shadow:0 10px 18px rgba(31,10,25,0.35);
+    }
+    .card:hover { transform:translateY(-3px); background:#3b1629; box-shadow:0 14px 24px rgba(244,114,182,0.18); }
+    .card strong { display:block; font-size:1.08rem; margin-bottom:6px; }
     .small { color:var(--muted); font-size:0.95rem; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.18em; font-size:.82rem; color:#f9c2dc; margin-bottom:6px; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <section class="hero">
-      <h1>Menú principal de preguntas</h1>
-      <p>Elige la ruta de examen que deseas abrir. Cada opción mantiene el sistema de puntuación sobre 1000 con un mínimo de 800 para aprobar.</p>
-      <span class="badge">Puntuación total: 1000 · Mínimo para aprobar: 800</span>
-    </section>
-    <section class="panel">
-      <h2 style="margin-top:0; font-size:1.15rem;">Opciones disponibles</h2>
-      <div class="menu-grid">
-        <a class="card" href="Certify4Sure.html"><strong>Certify4Sure</strong><span class="small">Abre las preguntas de la opción Certify4Sure.</span></a>
-        <a class="card" href="FCP_FGT.html"><strong>FCP_FGT</strong><span class="small">Abre la ruta de estudio FCP_FGT.</span></a>
-        <a class="card" href="Exa_FCP.html"><strong>EXA_FCP</strong><span class="small">Abre la opción EXA_FCP.</span></a>
-      </div>
-    </section>
+    <div class="shell">
+      <section class="hero">
+        <div class="eyebrow">Preguntas NS4</div>
+        <h1>Elige tu ruta de estudio</h1>
+        <p>Selecciona una opción para comenzar. Cada examen mantiene la puntuación sobre 1000 y el mínimo para aprobar es 800.</p>
+        <span class="badge">Puntuación total: 1000 · Mínimo para aprobar: 800</span>
+      </section>
+      <section class="panel">
+        <h2 style="margin-top:0; font-size:1.15rem;">Opciones disponibles</h2>
+        <div class="menu-grid">
+          <a class="card" href="Certify4Sure.html"><strong>Certify4Sure</strong><span class="small">Abre las preguntas de la opción Certify4Sure.</span></a>
+          <a class="card" href="FCP_FGT.html"><strong>FCP_FGT</strong><span class="small">Abre la ruta de estudio FCP_FGT.</span></a>
+        </div>
+      </section>
+    </div>
   </main>
 </body>
 </html>
