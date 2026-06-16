@@ -539,18 +539,30 @@ const questions = [
     const scoreLabel = document.getElementById("scoreLabel");
     const resultBox = document.getElementById("resultBox");
 
+    const totalQuestions = questions.length;
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const shuffledQuestions = shuffleArray(questions);
     let currentIndex = 0;
     let score = 0;
-    let answered = new Array(questions.length).fill(false);
-    let selectedAnswers = new Array(questions.length).fill(null);
-    const pointsPerQuestion = 1000 / questions.length;
+    let answered = new Array(totalQuestions).fill(false);
+    let selectedAnswers = new Array(totalQuestions).fill(null);
+    const pointsPerQuestion = 1000 / totalQuestions;
 
     function normalizar(resp) {
       return resp.toUpperCase().replace(/[^A-Z]/g, "").split("").sort().join("");
     }
 
     function renderQuestion(index) {
-      const q = questions[index];
+      const q = shuffledQuestions[index];
       const answeredBefore = answered[index];
       const chosen = selectedAnswers[index] || [];
       const correctAnswer = normalizar(q.respuesta);
@@ -584,7 +596,7 @@ const questions = [
 
       questionContainer.innerHTML = `
         <article class="question-card active">
-          <div class="small">Pregunta ${index + 1} de ${questions.length}</div>
+          <div class="small">Pregunta ${index + 1} de ${totalQuestions}</div>
           <h2 class="question-title">${q.pregunta}</h2>
 
           ${imagenesHTML}
@@ -607,7 +619,7 @@ const questions = [
 
           <div class="actions">
             <button class="secondary" id="backBtn" type="button" ${index === 0 ? "disabled" : ""}>Anterior</button>
-            <button class="primary" id="nextBtn" type="button">${index === questions.length - 1 ? "Finalizar" : "Siguiente"}</button>
+            <button class="primary" id="nextBtn" type="button">${index === totalQuestions - 1 ? "Finalizar" : "Siguiente"}</button>
           </div>
         </article>
       `;
@@ -654,7 +666,7 @@ const questions = [
           return;
         }
 
-        if (index < questions.length - 1) {
+        if (index < totalQuestions - 1) {
           currentIndex = index + 1;
           renderQuestion(currentIndex);
         } else {
@@ -666,8 +678,8 @@ const questions = [
     }
 
     function updateUI() {
-      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
-      progressLabel.textContent = `Pregunta ${currentIndex + 1} de ${questions.length}`;
+      progressBar.style.width = `${((currentIndex + 1) / totalQuestions) * 100}%`;
+      progressLabel.textContent = `Pregunta ${currentIndex + 1} de ${totalQuestions}`;
       scoreLabel.textContent = `Puntuación: ${Math.round(score)} / 1000`;
     }
 
