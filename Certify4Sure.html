@@ -237,7 +237,7 @@
   <script>
 const questions = [
   {
-    pregunta: "QUESTION 1: Refer to the exhibit. Which two statements are true about the routing entries in this database table? (Choose two.)",
+    pregunta: "QUESTION 1: Which two statements are true about the routing entries in this database table? (Choose two.)",
     imagen: "img/Q1.png",
     opciones: {
       A: "All of the entries in the routing database table are installed in the FortiGate routing table.",
@@ -260,7 +260,7 @@ const questions = [
     respuesta: "BCD"
   },
   {
-    pregunta: "QUESTION 3: Refer to the exhibit. Which algorithm does SD-WAN use to distribute traffic that does not match any of the SD-WAN rules?",
+    pregunta: "QUESTION 3: Which algorithm does SD-WAN use to distribute traffic that does not match any of the SD-WAN rules?",
     imagen: "img/Q3.png",
     opciones: {
       A: "All traffic from a source IP to a destination IP is sent to the same interface.",
@@ -282,7 +282,7 @@ const questions = [
     respuesta: "A"
   },
   {
-    pregunta: "QUESTION 5: Refer to the exhibits. Based on the system performance output, what can be the two possible outcomes? (Choose two.)",
+    pregunta: "QUESTION 5: which show the system performance output and the default configuration of high memory usage thresholds in a FortiGate. Which two configuration options can the administrator use to fix the connectivity issue for PC3? (Choose two.)",
     imagen: "img/Q5.png",
     opciones: {
       A: "FortiGate will start sending all files to FortiSandbox for inspection.",
@@ -293,14 +293,14 @@ const questions = [
     respuesta: "BC"
   },
   {
-    pregunta: "QUESTION 6: Refer to the exhibits. Which two configuration options can the administrator use to fix the connectivity issue for PC3? (Choose two.)",
+    pregunta: "QUESTION 6: The exhibits show a diagram of a FortiGate device connected to the network, as well as the firewall policy and IP pool configuration on the FortiGate device. Two PCs, PC1 and PC2, are connected behind FortiGate and can access the internet successfully. However, when the administrator adds a third PC to the network (PC3), the PC cannot connect to the internet. Based on the information shown in the exhibit, which two configuration options can the administrator use to fix the connectivity issue for PC3? (Choose two.)",
     imagenes: [
         "img/Q6.png",
         "img/Q6.1.png"
     ],
     opciones: {
-      A: "In the firewall policy configuration, add 10.0.1.3 as an address object in the source field.",
-      B: "In the IP pool configuration, set end IP to 192.2.0.12.",
+      A: "In the firewall policy configuration, add 10. o. l. 3 as an address object in the source field.",
+      B: "In the IP pool configuration, set end IP to 192.2.0.12.", 
       C: "Configure another firewall policy that matches only the address of PC3 as source, and then place the policy on top of the list.",
       D: "In the IP pool configuration, set type to overload."
     },
@@ -318,7 +318,7 @@ const questions = [
     respuesta: "B"
   },
   {
-    pregunta: "QUESTION 8: Refer to the exhibit. What should the administrator do next, to troubleshoot the problem?",
+    pregunta: "QUESTION 8: In the network shown in the exhibit, the web client cannot connect to the HTTP web server. The administrator runs the FortiGate built-in sniffer and gets the output shown in the exhibit. What should the administrator do next, to troubleshoot the problem?",
     imagen: "img/Q8.png",
     opciones: {
       A: "Execute a debug flow.",
@@ -329,7 +329,7 @@ const questions = [
     respuesta: "A"
   },
   {
-    pregunta: "QUESTION 9: Refer to the exhibit. What are two solutions for blocking download.com while allowing other websites in the same category? (Choose two.)",
+    pregunta: "QUESTION 9: The exhibit shows the FortiGuard Category Based Filter section of a corporate web filter profile. An administrator must block access to download.com, which belongs to the Freeware and Software Downloads category. The administrator must also allow other websites in the same category. What are two solutions for satisfying the requirement? (Choose two.)",
     imagen: "img/Q9.png",
     opciones: {
       A: "Configure a separate firewall policy with action Deny and an FQDN address object for *.download.com as destination address.",
@@ -340,7 +340,7 @@ const questions = [
     respuesta: "CD"
   },
   {
-    pregunta: "QUESTION 10: Which two key configuration changes must the administrator make on FortiGate to meet the redundant IPsec VPN requirements? (Choose two.)",
+    pregunta: "QUESTION 10: A network administrator wants to set up redundant IPsec VPN tunnels on FortiGate by using two IPsec VPN tunnels and static routes. All traffic must be routed through the primary tunnel when both tunnels are up. The secondary tunnel must be used only if the primary tunnel goes down. In addition, FortiGate should be able to detect a dead tunnel to speed up tunnel failover. Which two key configuration changes must the administrator make on FortiGate to meet the requirements? (Choose two.)",
     imagen: "",
     opciones: {
       A: "Enable Dead Peer Detection.",
@@ -351,7 +351,7 @@ const questions = [
     respuesta: "AC"
   },
   {
-    pregunta: "QUESTION 11: Refer to the exhibits. What will happen to Apple FaceTime if there are only a few calls originating or incoming?",
+    pregunta: "QUESTION 11: The exhibits show the application sensor configuration and the Excessive-Bandwidth and Apple filter details. Based on the configuration, what will happen to Apple FaceTime if there are only a few calls originating or incoming?",
     imagen: "img/Q11.png",
     opciones: {
       A: "Apple FaceTime will be allowed, based on the Video/Audio category configuration.",
@@ -373,7 +373,7 @@ const questions = [
     respuesta: "C"
   },
   {
-    pregunta: "QUESTION 13: When FortiGate performs SSL/SSH full inspection, which three actions are valid when it detects an invalid certificate? (Choose three.)",
+    pregunta: "QUESTION 13: When FortiGate performs SSL/SSH full inspection, you can decide how it should react when it detects an invalid certificate. Which three actions are valid actions that FortiGate can perform when it detects an invalid certificate? (Choose three.)",
     imagen: "",
     opciones: {
       A: "Allow & Warning",
@@ -385,7 +385,7 @@ const questions = [
     respuesta: "ABE"
   },
   {
-    pregunta: "QUESTION 14: Refer to the exhibit. If traffic matches this IPS sensor, which two actions is the sensor expected to take? (Choose two.)",
+    pregunta: "QUESTION 14: which shows the IPS sensor configuration. If traffic matches this IPS sensor, which two actions is the sensor expected to take? (Choose two.)",
     imagen: "img/Q14.png",
     opciones: {
       A: "The sensor will gather a packet log for all matched traffic.",
@@ -440,7 +440,7 @@ const questions = [
     respuesta: "D"
   },
   {
-    pregunta: "QUESTION 19: Refer to the exhibit. Based on the SD-WAN zone configuration, which statement is true?",
+    pregunta: "QUESTION 19:  which shows an SD-WAN zone configuration on the FortiGate GUI. Based on the exhibit, which statement is true?",
     imagen: "img/Q19.png",
     opciones: {
       A: "The underlay zone contains port1.",
@@ -639,7 +639,7 @@ const questions = [
   respuesta: "A"
 },
 {
-  pregunta: "QUESTION 37: Refer to the exhibits. Which IP address will be used to source NAT (SNAT) the traffic, if the user on Local-Client (10.0.1.10) pings the IP address of Remote-FortiGate (10.200.3.1)?",
+  pregunta: "QUESTION 37: The exhibits show a diagram of a FortiGate device connected to the network, as well as the IP pool configuration and firewall policy objects. The WAN (port1) interface has the IP address 10.200.1.1. The LAN (port3) interface has the IPaddress 10.0.1.254. Which IP address will be used to source NAT (SNAT) the traffic, if the user on Local-Client (10.0.1.10) pings the IP address of Remote-FortiGate (10.200.3.1)?",
   imagenes: "img/Q37.png",
   opciones: {
     A: "10.200.1.1",
@@ -650,7 +650,7 @@ const questions = [
   respuesta: "C"
 },
 {
-  pregunta: "QUESTION 38: Refer to the exhibit. A network administrator is troubleshooting an IPsec tunnel between two FortiGate devices. Based on the phase 1 configuration and the diagram shown in the exhibit, which two configuration changes can the administrator make to bring phase 1 up? (Choose two.)",
+  pregunta: "QUESTION 38: A network administrator is troubleshooting an IPsec tunnel between two FortiGate devices. The administrator has determined that phase 1 failed to come up. The administrator has also re-entered the pre-shared key on both FortiGate devices to make sure they match. Based on the phase 1 configuration and the diagram shown in the exhibit, which two configuration changes can the administrator make to bring phase 1 up? (Choose two.)",
   imagen: "img/Q38.png",
   opciones: {
     A: "On HQ-FortiGate, disable Diffie-Helman group 2.",
@@ -661,7 +661,7 @@ const questions = [
   respuesta: "BD"
 },
 {
-  pregunta: "QUESTION 39: A network administrator has configured an SSL/SSH inspection profile defined for full SSL inspection and set with a private CA certificate. When visiting any HTTPS websites, the browser reports certificate warning errors. What is the reason for the certificate warning errors?",
+  pregunta: "QUESTION 39: A network administrator has configured an SSL/SSH inspection profile defined for full SSL inspection and set with a private CA certificate. The firewall policy that allows the traffic uses this profile for SSL inspection and performs web filtering. When visiting any HTTPS websites, the browser reports certificate warning errors. What is the reason for the certificate warning errors?",
   imagen: "",
   opciones: {
     A: "The SSL cipher compliance option is not enabled on the SSL inspection profile.",
@@ -728,7 +728,7 @@ const questions = [
   respuesta: "C"
 },
 {
-  pregunta: "QUESTION 45: Refer to the exhibits, which show the firewall policy and an antivirus profile configuration. Why is the user unable to receive a block replacement message when downloading an infected file for the first time?",
+  pregunta: "QUESTION 45:  which show the firewall policy and an antivirus profile configuration. Why is the user unable to receive a block replacement message when downloading an infected file for the first time?",
   imagenes: "img/Q45.png",
   opciones: {
     A: "The intrusion prevention security profile must be enabled when using flow-based inspection mode.",
@@ -739,7 +739,7 @@ const questions = [
   respuesta: "D"
 },
 {
-  pregunta: "QUESTION 46: Refer to the exhibits. FGT-1 and FGT-2 are updated with HA configuration commands shown in the exhibit. What would be the expected outcome in the HA cluster?",
+  pregunta: "QUESTION 46:  FGT-1 and FGT-2 are updated with HA configuration commands shown in the exhibit. What would be the expected outcome in the HA cluster?",
   imagenes: [
     "img/Q46.png",
     "img/Q46.1.png"
@@ -753,7 +753,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 47: Refer to the exhibits. Which two configuration changes can the administrator make to the policy to deny Webserver access for Remote-User2? (Choose two.)",
+  pregunta: "QUESTION 47: The exhibits show a diagram of a FortiGate device connected to the network, and the firewall configuration. An administrator created a Deny policy with default settings to deny Webserver access for Remote-User2. The policy should work such that Remote-User1 must be able to access the Webserver while preventing Remote-User2 from accessing the Webserver. Which two configuration changes can the administrator make to the policy to deny Webserver access for Remote User2? (Choose two.)",
   imagenes: "img/Q47.png",
   opciones: {
     A: "Enable match-vip in the Deny policy.",
@@ -764,7 +764,7 @@ const questions = [
   respuesta: "AB"
 },
 {
-  pregunta: "QUESTION 48: Refer to the exhibit showing a debug flow output. What two conclusions can you make from the debug flow output? (Choose two.)",
+  pregunta: "QUESTION 48:  showing a debug flow output. What two conclusions can you make from the debug flow output? (Choose two.)",
   imagen: "img/Q48.png",
   opciones: {
     A: "The debug flow is for ICMP traffic.",
@@ -775,7 +775,7 @@ const questions = [
   respuesta: "AC"
 },
 {
-  pregunta: "QUESTION 49: Refer to the exhibits, which show the firewall policy and the security profile for Facebook. Which part of the configuration must you change to resolve the issue?",
+  pregunta: "QUESTION 49: Which show the firewall policy and the security profile for Facebook. Users are given access to the Facebook web application. They can play video content hosted on Facebook but they are unable to leave reactions on videos or other types of posts.",
   imagenes: [
     "img/Q49.png",
     "img/Q49.1.png"
@@ -811,7 +811,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 52: Refer to the exhibits, which show a diagram of a FortiGate device connected to the network, VIP object configuration, and the firewall policy configuration. If the host 10.200.3.1 sends a TCP SYN packet on port 8080 to 10.200.1.10, what will the source address, destination address, and destination port of the packet be at the time FortiGate forwards the packet to the destination?",
+  pregunta: "QUESTION 52: The WAN (port1) interface has the IP address 10.200.1.1/24. The LAN (port3) interface has the IP address 10.0.1.254/24. If the host 10.200.3.1 sends a TCP SYN packet on port 8080 to 10.200.1.10, what will the source address, destination address, and destination port of the packet be at the time FortiGate forwards the packet to the destination?",
   imagenes: [
     "img/Q52.png",
     "img/Q52.1.png"
@@ -825,7 +825,7 @@ const questions = [
   respuesta: "C"
 },
 {
-  pregunta: "QUESTION 53: Refer to the exhibits. The SSL VPN connection fails when a user attempts to connect to it. What should the user do to successfully connect to the SSL VPN?",
+  pregunta: "QUESTION 53: The SSL VPN connection fails when a user attempts to connect to it. What should the user do to successfully connect to the SSL VPN?",
   imagenes: "img/Q53.png",
   opciones: {
     A: "Change the SSL VPN portal to the tunnel.",
@@ -836,7 +836,7 @@ const questions = [
   respuesta: "D"
 },
 {
-  pregunta: "QUESTION 54: Refer to the exhibit. Based on the information shown in the exhibit, what configuration change must the administrator make to fix the connectivity issue?",
+  pregunta: "QUESTION 54: The exhibit shows a diagram of a FortiGate device connected to the network, the firewall policy and VIP configuration on the FortiGate device, and the routing table on the ISP router. When the administrator tries to access the web server  public address (203.0.113.2) from the internet, the connection times out. At the same time the administrator runs a sniffer on FortiGate to capture incoming web traffic to the server and does not see any output. Based on the information shown in the exhibit, what configuration change must the administrator make to fix the connectivity issue?",
   imagen: "img/Q54.png",
   opciones: {
     A: "Configure a loopback interface with address 203.0.113.2/32.",
@@ -847,7 +847,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 55: Refer to the exhibits. An administrator creates a new address object on the root FortiGate (Local-FortiGate) in the security fabric. After synchronization, this object is not available on the downstream FortiGate (ISFW). What must the administrator do to synchronize the address object?",
+  pregunta: "QUESTION 55:An administrator creates a new address object on the root FortiGate (Local-FortiGate) in the security fabric. After synchronization, this object is not available on the downstream FortiGate (ISFW). What must the administrator do to synchronize the address object?",
   imagenes: [
     "img/Q55.png",
     "img/Q55.1.png"
@@ -996,7 +996,7 @@ const questions = [
   respuesta: "BD"
 },
 {
-  pregunta: "QUESTION 68: An administrator wants to configure dead peer detection (DPD) on IPsec VPN for detecting dead tunnels. Which DPD mode on FortiGate meets this requirement?",
+  pregunta: "QUESTION 68: An administrator wants to configure dead peer detection (DPD) on IPsec VPN for detecting dead tunnels. The requirement is that FortiGate sends DPD probes only when there is outbound traffic but no response from the peer. Which DPD mode on FortiGate meets this requirement?",
   imagen: "",
   opciones: {
     A: "On Demand",
@@ -1018,7 +1018,7 @@ const questions = [
   respuesta: "AD"
 },
 {
-  pregunta: "QUESTION 70: There are multiple dial-up IPsec VPNs configured in aggressive mode on the HQ FortiGate. Which phase 1 setting can you configure to match the user to the tunnel?",
+  pregunta: "QUESTION 70: There are multiple dial-up IPsec VPNs configured in aggressive mode on the HQ FortiGate. The requirement is to connect dial-up users to their respective department VPN tunnels. Which phase 1 setting you can configure to match the user to the tunnel?",
   imagen: "",
   opciones: {
     A: "Peer ID",
@@ -1029,7 +1029,7 @@ const questions = [
   respuesta: "A"
 },
 {
-  pregunta: "QUESTION 71: FortiGuard categories can be overridden and defined in different categories. Which two syntaxes are correct to configure a web rating override for the example.com home page? (Choose two.)",
+  pregunta: "QUESTION 71: FortiGuard categories can be overridden and defined in different categories. To create a web rating override for the example.com home page the override must be configured using a specific syntax. Which two syntaxes are correct to configure a web rating override for the home page? (Choose two.)",
   imagen: "",
   opciones: {
     A: "www.example.com:443",
@@ -1051,7 +1051,7 @@ const questions = [
   respuesta: "BD"
 },
 {
-  pregunta: "QUESTION 73: A network administrator enabled antivirus and selected an SSL inspection profile on a firewall policy. What are two reasons for the failed virus detection by FortiGate? (Choose two.)",
+  pregunta: "QUESTION 73: A network administrator enabled antivirus and selected an SSL inspection profile on a firewall policy. When downloading an EICAR test file through HTTP, FortiGate detects the virus and blocks the file. When downloading the same file through HTTPS, FortiGate does not detect the virus and does not block the file allowing it to be downloaded. The administrator confirms that the traffic matches the configured firewall policy. What are two reasons for the failed virus detection by FortiGate? (Choose two.)",
   imagen: "",
   opciones: {
     A: "The selected SSL inspection profile has certificate inspection enabled.",
@@ -1062,7 +1062,7 @@ const questions = [
   respuesta: "AD"
 },
 {
-  pregunta: "QUESTION 74: An administrator is configuring an IPsec VPN between site A and site B. The Remote Gateway setting on both sites is configured as a Static IP Address. For site A, the local quick mode selector is 192.168.1.0/24 and the remote quick mode selector is 192.168.2.0/24. Which subnet must the administrator configure for the local quick mode selector on site B?",
+  pregunta: "QUESTION 74: An administrator is configuring an IPsec VPN between site A and site В. The Remote Gateway setting in both sites has been configured as Static IP Address. For site A, the local quick mode selector is 192.168.1.0/24 and the remote quick mode selector is 192.168.2.0/24. Which subnet must the administrator configure for the local quick mode selector for site B?",
   imagen: "",
   opciones: {
     A: "192.168.3.0/24",
@@ -1085,7 +1085,7 @@ const questions = [
   respuesta: "ACD"
 },
 {
-  pregunta: "QUESTION 76: Refer to the exhibit which contains a RADIUS server configuration. What is the impact of using the Include in every user group option in a RADIUS configuration?",
+  pregunta: "QUESTION 76: An administrator added a configuration for a new RADIUS server. While configuring, the administrator selected the Include in every user group option. What is the impact of using the Include in every user group option in a RADIUS configuration?",
   imagen: "img/Q76.png",
   opciones: {
     A: "This option places the RADIUS server, and all users who can authenticate against that server, into every FortiGate user group.",
@@ -1096,7 +1096,7 @@ const questions = [
   respuesta: "A"
 },
 {
-  pregunta: "QUESTION 77: A network administrator has enabled full SSL inspection and web filtering on FortiGate. What is the reason for the certificate warning errors?",
+  pregunta: "QUESTION 77: A network administrator has enabled full SSL inspection and web filtering on FortiGate. When visiting any HTTPS websites, the browser reports certificate warning errors. When visiting HTTP websites, the browser does not report errors. What is the reason for the certificate warning errors?",
   imagen: "",
   opciones: {
     A: "The option invalid SSL certificates is set to allow on the SSL/SSH inspection profile.",
@@ -1107,7 +1107,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 78: An organization requires remote users to send external application data running on their PCs and access FTP resources through an SSL/TLS connection. Which FortiGate configuration can achieve this goal?",
+  pregunta: "QUESTION 78: An organization requires remote users to send external application data running on their PCs and access FTP resources through an SSUTLS connection. Which FortiGate configuration can achieve this goal?",
   imagen: "",
   opciones: {
     A: "SSL VPN quick connection",
@@ -1152,7 +1152,7 @@ const questions = [
   respuesta: "BD"
 },
 {
-  pregunta: "QUESTION 82: A FortiGate firewall policy is configured with active authentication; however, the user cannot authenticate when accessing a website. Which protocol must FortiGate allow even though the user cannot authenticate?",
+  pregunta: "QUESTION 82: A FortiGate firewall policy is configured with active authentication however, the user cannot authenticate when accessing a website. Which protocol must FortiGate allow even though the user cannot authenticate?",
   imagen: "",
   opciones: {
     A: "ICMP",
@@ -1163,7 +1163,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 83: Refer to the exhibit. Which configuration change can the administrator make to allow Twitter while blocking all other social networking sites?",
+  pregunta: "QUESTION 83: An administrator configured the web filtering profile shown in the exhibit to block access to all social networking sites except Twitter. However, when users try to access twitter.com, they are redirected to a FortiGuard web filtering block page.Based on the exhibit, which configuration change can the administrator make to allow Twitter while blocking all other social networking sites?",
   imagen: "img/Q83.png",
   opciones: {
     A: "On the Static URL Filter configuration set Type to Simple.",
@@ -1196,7 +1196,7 @@ const questions = [
   respuesta: "B"
 },
 {
-  pregunta: "QUESTION 86: Refer to the exhibit. Despite the SD-WAN settings, the traffic logs do not show the name of the SD-WAN rule used to steer those traffic flows. What can be the reason?",
+  pregunta: "QUESTION 86: The administrator configured SD-WAN rules and set the FortiGate traffic log page to display SD-WAN-specific columns: SD WAN Quality and SD-WAN Rule Name. FortiGate allows the traffic according to policy ID 1. This is the policy that allows SD-WAN traffic. Despite these settings the traffic logs do not show the name of the SD-WAN rule used to steer those traffic flows. What can be the reason?",
   imagen: "img/Q86.png",
   opciones: {
     A: "FortiGate load balanced the traffic according to the implicit SD-WAN rule.",
@@ -1207,7 +1207,7 @@ const questions = [
   respuesta: "A"
 },
 {
-  pregunta: "QUESTION 87: Refer to the exhibit. The NOC team connects to the FortiGate GUI with the NOC_Access admin profile. What must the administrator configure to answer this request?",
+  pregunta: "QUESTION 87: The NOC team connects to the FortiGate GUI with the NOC_Access admin profile. What must the administrator configure to answer this request?",
   imagen: "img/Q87.png",
   opciones: {
     A: "Enable the parameter Never Timeout in the admin profiles.",
